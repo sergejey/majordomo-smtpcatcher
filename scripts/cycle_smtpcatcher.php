@@ -33,6 +33,7 @@ if (!$smtp_port) {
 
 function parseSMTPMail($data, $recipients)
 {
+    global $smtpcatcher_module;
     $mailParser = new \ZBateson\MailMimeParser\MailMimeParser();
     $message = $mailParser->parse($data);
 
@@ -82,10 +83,10 @@ function parseSMTPMail($data, $recipients)
                             '__unknown_file_name_' . $ind
                         )
                     );
-                    DebMes("Attachement: " . $filename, 'stmpcatcher');
+                    DebMes(sprintf($smtpcatcher_module->t('SMTPCATCHER_LOG_ATTACHMENT', 'Attachment: %s'), $filename), 'stmpcatcher');
                     $atts[$ind] = $filename;
                     //$atts[$ind]['PATH']=$rec['ATTACHEMENT_DIR'].'/'.$filename;
-                    echo "File: $filename \n";
+                    echo sprintf($smtpcatcher_module->t('SMTPCATCHER_LOG_FILE', 'File: %s'), $filename) . " \n";
                     $o = fopen($rec['ATTACHEMENT_DIR'] . '/' . $filename, 'w');
                     if ($o) {
                         stream_copy_to_stream($att->getContentResourceHandle(), $o);
@@ -297,4 +298,4 @@ if (!$socket) {
 }
 
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($smtpcatcher_module->t('SMTPCATCHER_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));
