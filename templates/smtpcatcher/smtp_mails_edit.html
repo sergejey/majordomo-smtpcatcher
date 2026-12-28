@@ -30,7 +30,7 @@
 
  <div class="form-group">
   <label class="col-lg-3 control-label"[#if ERR_ATTACHEMENT_DIR#] style="color:red;font-weight:bold"[#endif#]>
-   Store attachements to:
+   <#LANG_SMTPCATCHER_STORE_ATTACHMENTS#>
   </label>
   <div class="col-lg-4"><input type="text" class="form-control" name="attachement_dir" value="[#ATTACHEMENT_DIR#]" id="attachement_dir"></div>
  </div>
@@ -87,9 +87,9 @@
 <div class="form-group">
         <div class="col-lg-offset-3 col-lg-4">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
  <a href="?" class="btn btn-default "><#LANG_CANCEL#></a>
 <input type="hidden" name="id" value="<#ID#>">
